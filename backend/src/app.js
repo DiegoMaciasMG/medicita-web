@@ -13,6 +13,10 @@ const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
+// Necesario cuando la app corre detrás de un proxy inverso (Vercel/Railway/Nginx)
+// para que express-rate-limit identifique correctamente la IP real del cliente.
+app.set("trust proxy", 1);
+
 // --- Seguridad ---
 app.use(helmet()); // cabeceras HTTP seguras
 app.use(
